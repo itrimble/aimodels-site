@@ -14,3 +14,10 @@ To refresh the catalog from the NAS (run on the MacBook Pro, which can SSH to th
 
 That updates statuses and sizes, rebuilds the pages, and prints a diff. It does not commit or merge. See `scripts/README.md`.
 
+Agent routing receipts land on the Benchmarks page. A smoke receipt from the local lab is JSON. This keeps the benchmark id, host alias, selected model, returned model id and prompt SHA-256, and drops the reply:
+
+    python3 tools/agent_benchmarks.py save receipt.json
+    python3 tools/build_site.py
+
+A saved row proves routing. It is not a quality score. The catalog of task titles and prompt hashes is `data/agent-benchmarks.json`. Prompt files stay in the suite. Pushing `main` publishes the site; do that only after the receipt is one you want public.
+

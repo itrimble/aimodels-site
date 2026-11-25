@@ -1,0 +1,182 @@
+{
+ "generated": "2026-11-25",
+ "kind": "agent-task-catalog",
+ "source": "Local AI Benchmark Suite catalog. Prompt files are not published. prompt_sha256 is SHA-256 of the prompt file bytes. A saved run is a routing receipt, not a quality score.",
+ "benchmarks": [
+  {
+   "id": "last-shift-fps",
+   "title": "The Last Shift",
+   "prompt": "prompts/01-last-shift-fps.md",
+   "fixture": "original FPS starter or empty workspace",
+   "prompt_sha256": "c9ddb158964cdcf6dcb507ce1579cd8520e133b6aa0026635ade0e89918c28fc"
+  },
+  {
+   "id": "comfy-golf",
+   "title": "Comfy Golf: The Island Green",
+   "prompt": "prompts/02-comfy-golf.md",
+   "fixture": "Comfy Golf at golfprompt/minimax",
+   "prompt_sha256": "0af419eccd5c921f9398412e167e616301ddd80db203dc5b52487ff0521a8106"
+  },
+  {
+   "id": "cpp-typing-tutor",
+   "title": "C++ Typing Tutor: Beat Your Ghost",
+   "prompt": "prompts/03-cpp-typing-tutor.md",
+   "fixture": "NotepadClone2 and the local C++ projects",
+   "prompt_sha256": "e5e68ad22a8fb611422c2168bf32eb8e3f674c4bb6a7722ed49a29aa4cdab502"
+  },
+  {
+   "id": "cpp-pinball",
+   "title": "C++ Pinball: Last Ball",
+   "prompt": "prompts/04-cpp-pinball.md",
+   "fixture": "qix-swift and gameengine",
+   "prompt_sha256": "ce63456652df6bd25a778bd16f592b541befbd34198f28218ba35aa267d6ff6d"
+  },
+  {
+   "id": "cpp-voxel",
+   "title": "C++ Voxel Storm: Dig to Shelter",
+   "prompt": "prompts/05-cpp-voxel.md",
+   "fixture": "yolkSouls and gameengine",
+   "prompt_sha256": "28fcffb4d18424d933c6746b6e1c64b94e99d816e4d4c9bd20b575457cf278c9"
+  },
+  {
+   "id": "cpp-synth",
+   "title": "C++ Synth: Make the Beat Survive",
+   "prompt": "prompts/06-cpp-synth.md",
+   "fixture": "PrismShift",
+   "prompt_sha256": "daedf8c4e217c8d980ae4cac6a0d444dae21283f68091b50d3a4a774894e47eb"
+  },
+  {
+   "id": "clockwork-rescue",
+   "title": "Clockwork Rescue: The Floor Keeps Moving",
+   "prompt": "prompts/07-clockwork-rescue.md",
+   "fixture": "sprout-clockwork-orchard",
+   "prompt_sha256": "ef456607ee5027c38836c4f4d78de09e74c66e6dbb92b1e9dd4ded325cfbf12f"
+  },
+  {
+   "id": "prism-live-mix",
+   "title": "Reactive Arcade: Hear the Combo",
+   "prompt": "prompts/08-prism-live-mix.md",
+   "fixture": "PrismShift",
+   "prompt_sha256": "38b21cc308d8b3dd72d8db35870e6ccc0027e111e5c6a17cdd0c315d4724f788"
+  },
+  {
+   "id": "sand-machine",
+   "title": "Sand Machine: Build a Working Factory",
+   "prompt": "prompts/09-sand-machine.md",
+   "fixture": "hermesai/benchmarks/luke-coding",
+   "prompt_sha256": "06e9984a125306f9cadd9503af98ea3086e6b26d3fa20e99c76c231e315a8e85"
+  },
+  {
+   "id": "dungeon-daily",
+   "title": "Daily Dungeon: Same Seed, Different Escape",
+   "prompt": "prompts/10-dungeon-daily.md",
+   "fixture": "hermesai/benchmarks/luke-coding and yolkSouls",
+   "prompt_sha256": "317c3ff293a5273e17cf1bcf5a1b5852016959e226480fc7298d9fd64458978e"
+  },
+  {
+   "id": "lantern-workshop",
+   "title": "Lantern Workshop: From Sketch to Real 3D",
+   "prompt": "prompts/11-lantern-workshop.md",
+   "fixture": "hermesai/benchmarks/luke-coding and gameengine/Tools/AssetForge",
+   "prompt_sha256": "2bc9c3efa8bfcba4794a531b9765b9a3c05031664bcafcebaed8650fa7ae0eef"
+  },
+  {
+   "id": "noir-dead-air",
+   "title": "Noir Mystery: Who Cut the Broadcast?",
+   "prompt": "prompts/12-noir-dead-air.md",
+   "fixture": "tex-murphy-book",
+   "prompt_sha256": "439b9b2feca30b7d7ab0439ceff597b2e0a38091313da44a9d2a43ed5a146da2"
+  },
+  {
+   "id": "strategy-crisis",
+   "title": "Strategy Room: Survive Three Bad Headlines",
+   "prompt": "prompts/13-strategy-crisis.md",
+   "fixture": "balanceofpower",
+   "prompt_sha256": "a9d3dfe0521ee9ca814857464123773f1841669e55c1691e17309b630e309ce8"
+  },
+  {
+   "id": "tombstone-run",
+   "title": "The Level Remembers Every Failure",
+   "prompt": "prompts/14-tombstone-run.md",
+   "fixture": "yolkSouls",
+   "prompt_sha256": "816ef388e0f99a04a05526e585466bfdb5f990ebeb6e585e50fcd6990a610010"
+  },
+  {
+   "id": "kanban-board",
+   "title": "Kanban: Run My Actual Shoot",
+   "prompt": "prompts/15-kanban-board.md",
+   "fixture": "hermesai/benchmarks/luke-coding",
+   "prompt_sha256": "0c7b401c111684195d5ea805003adc3b6e9666d17fb8f71ec39d88bc5f86d119"
+  },
+  {
+   "id": "gameplay-qa",
+   "title": "Catch the Bug With a Replay",
+   "prompt": "prompts/16-gameplay-qa.md",
+   "fixture": "gamevalidator and gameengine",
+   "prompt_sha256": "0adba05fd459b819be7ed9a710dc691ca2015fb24f00ce47b57104edf27321be"
+  },
+  {
+   "id": "ad-in-a-minute",
+   "title": "From Asset Folder to Watchable Trailer",
+   "prompt": "prompts/17-ad-in-a-minute.md",
+   "fixture": "bosgame and product-diary",
+   "prompt_sha256": "b00d2f1a4bcfcfff4e65b4d72bbb728ea952d9fffc1e56d526c943b4b75258af"
+  },
+  {
+   "id": "noisy-subtitles",
+   "title": "Subtitles That Survive the Arcade",
+   "prompt": "prompts/18-noisy-subtitles.md",
+   "fixture": "Kokoro-TTS-Local and bosgame",
+   "prompt_sha256": "9049b7071c1fdd084234c033f509d6a239a0577faf234a7d5d8cd6e1762d8fec"
+  },
+  {
+   "id": "character-voice",
+   "title": "Can the NPC Stay in Character?",
+   "prompt": "prompts/19-character-voice.md",
+   "fixture": "Kokoro-TTS-Local and tex-murphy-book",
+   "prompt_sha256": "98d6e268df1f210a1032aeffdf68c5c339f22e3e3df61a37b332a8a0560667e9"
+  },
+  {
+   "id": "two-box-finale",
+   "title": "Two Strix Boxes vs. One: Deliver the Episode",
+   "prompt": "prompts/20-two-box-finale.md",
+   "fixture": "bosgame and aimodels-site",
+   "prompt_sha256": "8d494e075335a7b0b58db5c1f5e669df5bcae169877739b8aca57f9c142bbc5b"
+  },
+  {
+   "id": "godot-blackout",
+   "title": "Godot: Blackout on Platform 7",
+   "prompt": "prompts/21-godot-blackout.md",
+   "fixture": "Pinned Godot engine, original assets and deterministic replay fixtures",
+   "prompt_sha256": "d4363704c91dccf1086c53fd457c77c6de32e710c75a959c357b7111d64d9ac2"
+  },
+  {
+   "id": "godot-golf",
+   "title": "Godot: The One-Shot Golf Challenge",
+   "prompt": "prompts/22-godot-golf.md",
+   "fixture": "Pinned Godot engine, original assets and deterministic replay fixtures",
+   "prompt_sha256": "e1103b906669552da5b03608f2651ed645446b2c8bda05188b8f7a875dbe23b1"
+  },
+  {
+   "id": "comfyui-game-trailer",
+   "title": "ComfyUI: Make Three Shots Look Like One Game",
+   "prompt": "prompts/23-comfyui-game-trailer.md",
+   "fixture": "Pinned ComfyUI nodes and model weights, original source images and fixed seeds",
+   "prompt_sha256": "2c0de5b5437dc292e61a56a9a8783f6edcd4bb531c188abbfe99151e66b44fda"
+  },
+  {
+   "id": "comfyui-damage-states",
+   "title": "ComfyUI: The Same World Before and After the Flood",
+   "prompt": "prompts/24-comfyui-damage-states.md",
+   "fixture": "Pinned ComfyUI nodes and model weights, original source images and fixed seeds",
+   "prompt_sha256": "271d6d308f826961c8cd8cbaa3daf8a769a3b065f9ee7c7d627c33c615913983"
+  },
+  {
+   "id": "last-train-below-trailer",
+   "title": "Movie Trailer: Last Train Below",
+   "prompt": "prompts/25-last-train-below-trailer.md",
+   "fixture": "Original character and station references, cleared media, pinned ComfyUI and editor toolchain",
+   "prompt_sha256": "2b258110e865b13d82d9ff20edcd7b9c43eb7e97a033ed34587fbbfc955ac35a"
+  }
+ ]
+}
