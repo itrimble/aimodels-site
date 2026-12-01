@@ -350,16 +350,16 @@ AGENT_N = catalog_count()
 measured = BENCH['rows']
 pending = BENCH['pending']
 pending_html = "".join(f'<div class="pick"><span class="k">{E(p["machine"])}</span>{E(p["reason"])}</div>' for p in pending)
-body=f"""<h1>Benchmarks</h1><p class="lead">Measured prefill and decode speed, with the hardware and the source. The first rows are ours: our own Bosgame M5 (strix1), measured on 23-24 Nov 2026 with llama.cpp on both ROCm and Vulkan (median of 3, decode also at 8K depth), with the raw run linked as the source. The rest are the best published measurements on M5-class hardware, plus Windows, Linux and CUDA references.</p>
+body=f"""<h1>Benchmarks</h1><p class="lead">Measured prefill and decode speed, with the hardware and the source. The first rows are ours: our Bosgame M5 runs on strix1, strix2 and the two machines linked over Thunderbolt. Each row records the backend and context and links to the run receipt (median of three). The rest are the best published measurements on M5-class hardware, plus Windows, Linux and CUDA references.</p>
 <div class="cards stats">
 <div class="card"><div class="k">Measured rows</div><div class="v">{len(measured)}</div><div class="small mut">ours plus published sources</div></div>
-<div class="card"><div class="k">Bosgame M5 pair</div><div class="v">58.2</div><div class="small mut">decode tok/s; 1,284 prefill</div></div>
+<div class="card"><div class="k">StrixFold M5 pair</div><div class="v">58.2</div><div class="small mut">decode tok/s; 1,284 prefill</div></div>
 <div class="card"><div class="k">Our M5 (strix1)</div><div class="v">{OURS_DECODE}</div><div class="small mut">decode tok/s, Flash-Next IQ4_XS on ROCm; {OURS_VK_DECODE} on Vulkan; {OURS_PREFILL} prefill</div></div>
 <div class="card"><div class="k">Agent tasks</div><div class="v">{AGENT_N}</div><div class="small mut"><a href="#agent">routing receipts</a>, not scores</div></div>
 </div>
-<p class="note"><b>StrixFold</b> measured two Bosgame M5 pairs and a pair of Ryzen AI Halo boxes over USB4. <b>TensorFold</b> measured a single Strix Halo on ROCm. Neither is our hardware; our first M5 is measured in the rows marked ours. The site's token/s figures are theoretical ceilings; this page is the measured counterpart.</p>
+<p class="note"><b>StrixFold</b> measured two Bosgame M5 pairs and a pair of Ryzen AI Halo boxes over USB4. <b>TensorFold</b> measured a single Strix Halo on ROCm. Neither is our hardware; our M5 measurements are in the rows marked ours. The site's token/s figures are theoretical ceilings; this page is the measured counterpart.</p>
 <h2 id="measured">Measured</h2>
-<p><b>StrixFold</b> is the two-box HIP fork of TensorFold; the M5 pair rows are third-party measurements on actual Bosgame M5s. <b>TensorFold</b> rows are its ROCm benchmark receipts on a single Strix Halo.</p>
+<p><b>StrixFold</b> is the two-box HIP fork of TensorFold; its rows are third-party measurements on Bosgame M5s. Our pair results use llama.cpp RPC over Thunderbolt. <b>TensorFold</b> rows are its ROCm benchmark receipts on a single Strix Halo.</p>
 <p class="small mut">Updated {E(BENCH['generated'])}. Prefill is prompt processing speed; decode is token generation speed; TTFT is time to first token. Context matters, so the context column is part of the result.</p>
 {bench_table(measured)}
 <p class="small mut">Method: {E(BENCH['method'])} Machine-readable: <a href="data/benchmarks.json">data/benchmarks.json</a>.</p>
@@ -384,7 +384,7 @@ llama-bench -m /models/.../DeepSeek-V4.1-Flash-1017-GSQ-RCO-IQ1_M-00001-of-00006
 <p class="small mut">Measure load time separately. The first token after a 16K prompt is not the same as steady-state decode, and a two-box result should report the link and the split.</p>
 <!--AGENT-->
 <h2 id="not">What this page is not</h2>
-<ul><li>Not only ours: rows marked ours link our raw run; every other row links to the person or project that measured it.</li><li>Not a quality score. Speed says nothing about answer quality.</li><li>Not a comparison across different prompts. The context column is part of the number.</li><li>Not final. One M5 is measured; the second box, the pair over RPC and longer contexts come next.</li></ul>"""
+<ul><li>Not only ours: rows marked ours link our raw run; every other row links to the person or project that measured it.</li><li>Not a quality score. Speed says nothing about answer quality.</li><li>Not a comparison across different prompts. The context column is part of the number.</li><li>Each local result identifies the machine and backend used for that run.</li></ul>"""
 page("benchmarks.html","Benchmarks",body.replace("<!--AGENT-->", render_agent_section()))
 
 # ---------- recipes
