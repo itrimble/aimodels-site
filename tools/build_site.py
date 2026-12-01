@@ -6,12 +6,15 @@ from recipes import render_recipes
 from agent_benchmarks import catalog_count, render_agent_section
 C = json.load(open('data/catalog.json'))
 BENCH = json.load(open('data/benchmarks.json'))
-# Our own one-M5 result (strix1), read from the data so the cards and home page never drift from it.
-OURS = next((r for r in BENCH['rows'] if r.get('id') == 'strix1-flash-next-iq4xs-512'), None)
-OURS_DECODE = f"{OURS['decode_tok_s']:.1f}" if OURS else "Pending"
-OURS_PREFILL = f"{OURS['prefill_tok_s']:,.0f}" if OURS else ""
-OURS_VK = next((r for r in BENCH['rows'] if r.get('id') == 'strix1-flash-next-iq4xs-vulkan-512'), None)
-OURS_VK_DECODE = f"{OURS_VK['decode_tok_s']:.1f}" if OURS_VK else ""
+# Latest one-M5 Flash-Next 512 result. The November rows stay in the table.
+def _bench_row(rid):
+    return next((r for r in BENCH['rows'] if r.get('id') == rid), None)
+OURS = _bench_row('strix1-flash-next-iq4xs-rocm-512-20261201') or _bench_row('strix1-flash-next-iq4xs-512')
+OURS_VK = _bench_row('strix1-flash-next-iq4xs-vulkan-512-20261201') or _bench_row('strix1-flash-next-iq4xs-vulkan-512')
+OURS_DECODE = f"{OURS['decode_tok_s']:.1f}" if OURS and OURS.get('decode_tok_s') is not None else "Pending"
+OURS_PREFILL = f"{OURS['prefill_tok_s']:,.0f}" if OURS and OURS.get('prefill_tok_s') is not None else ""
+OURS_VK_DECODE = f"{OURS_VK['decode_tok_s']:.1f}" if OURS_VK and OURS_VK.get('decode_tok_s') is not None else ""
+OURS_WHEN = "1 Dec 2026" if OURS and str(OURS.get('id') or '').endswith('20261201') else ""
 OUT = '.'
 # Never rmtree the repo root (that would delete .git, CNAME, tools, and this script).
 if os.path.abspath(OUT) == os.path.abspath('.'):
@@ -73,17 +76,28 @@ def fitcell(m,i):
 
 SHORT = {"m5x1":"M5×1","m5x2":"M5×2","mbp":"MBP","mini":"mini","omarchy":"omarchy","nas":"NAS","neo":"Neo"}
 
-def bench_table(rows, link_models=True):
+def bench_table(rows, link_models=True, depth=0):
+    pre = "../" * depth
+    known = {m['id'] for m in MODELS}
     body=""
     for b in rows:
-        if link_models and b.get('model_id'):
-            model=f"<a href='models/{b['model_id']}.html'>{E(b['model'])}</a>"
+        mid = b.get('model_id')
+        if link_models and mid in known:
+            model=f"<a href='{pre}models/{E(mid)}.html'>{E(b['model'])}</a>"
         else:
             model=E(b['model'])
         prefill=f"{b['prefill_tok_s']:.0f}" if b.get('prefill_tok_s') is not None else "n/a"
         decode=f"{b['decode_tok_s']:.1f}" if b.get('decode_tok_s') is not None else "n/a"
         ttft=f"{b['ttft_s']:.2f} s" if b.get('ttft_s') is not None else "n/a"
-        body+=f"""<tr><td>{model} <span class="b measured">measured</span>{' <span class="b measured">ours</span>' if b.get('ours') else ''}<div class="small mut">{E(b['machine'])} · {E(b['hardware'])} · {E(b['os'])}</div><div class="small mut">{E(b['note'])}</div></td><td data-label="Engine">{E(b['engine'])}</td><td data-label="Context">{E(b['context'])}</td><td class="num" data-label="Prefill (tok/s)">{prefill}</td><td class="num" data-label="Decode (tok/s)">{decode}</td><td class="num" data-label="TTFT">{ttft}</td><td data-label="Source"><a href="{b['source']}">source</a></td></tr>"""
+        source = str(b.get('source') or "")
+        if source.startswith(("http://", "https://", "/")):
+            href = source
+        elif source:
+            href = pre + source
+        else:
+            href = ""
+        source_cell = f'<a href="{E(href)}">source</a>' if href else "n/a"
+        body+=f"""<tr><td>{model} <span class="b measured">measured</span>{' <span class="b measured">ours</span>' if b.get('ours') else ''}<div class="small mut">{E(b['machine'])} · {E(b['hardware'])} · {E(b['os'])}</div><div class="small mut">{E(b['note'])}</div></td><td data-label="Engine">{E(b['engine'])}</td><td data-label="Context">{E(b['context'])}</td><td class="num" data-label="Prefill (tok/s)">{prefill}</td><td class="num" data-label="Decode (tok/s)">{decode}</td><td class="num" data-label="TTFT">{ttft}</td><td data-label="Source">{source_cell}</td></tr>"""
     return f'<div class="wrap" tabindex="0" role="region" aria-label="Measured benchmarks, scrollable"><table class="bench-table"><caption class="sr-only">Measured benchmark results with hardware and source</caption><thead><tr><th scope="col">Model</th><th scope="col">Engine</th><th scope="col">Context</th><th scope="col">Prefill (tok/s)</th><th scope="col">Decode (tok/s)</th><th scope="col">TTFT</th><th scope="col">Source</th></tr></thead><tbody>{body}</tbody></table></div>'
 
 def tag(m):
@@ -143,14 +157,14 @@ def m5rows(ids):
     return r
 pipeline = f"Pipeline: {cnt['done']} done · {cnt['in-progress']} downloading · {cnt['queued']} queued · {cnt['needs-Ian']} gated."
 body = f"""<h1>Every model we keep, and where it runs.</h1>
-<p class="lead">Remnant Security's local AI archive: {len(MODELS)} model builds across text, code, vision, speech, music, image, video and embeddings, about {tot_gib/1024:.1f} TiB on disk. For each one: what it is, its license, how much memory it needs, and whether it runs on our machines, including the planned Bosgame M5 boxes, one or two of them.</p>
+<p class="lead">Remnant Security's local AI archive: {len(MODELS)} model builds across text, code, vision, speech, music, image, video and embeddings, about {tot_gib/1024:.1f} TiB on disk. For each one: what it is, its license, how much memory it needs, and whether it runs on our machines, including the Bosgame M5 boxes, one or two of them.</p>
 <div class="cards stats">
 <div class="card"><div class="k">Archive builds</div><div class="v">{len(MODELS)}</div><div class="small mut">{tot_gib/1024:.1f} TiB on the NAS</div></div>
 <div class="card"><div class="k">Mac on-device</div><div class="v">{len(ODI)}</div><div class="small mut">{OD.get('total_unique_bytes',0)/1e9:.0f} GB backed up</div></div>
 <div class="card"><div class="k">Last checked</div><div class="v">{last_checked}</div><div class="small mut">Mac scan {mac_scan}</div></div>
 </div>
 <p class="pipeline">{pipeline}</p>
-<p class="pipeline"><span class="b measured">measured</span> <a href="benchmarks.html#measured">Our M5: {OURS_DECODE} tok/s Flash-Next decode on ROCm ({OURS_VK_DECODE} on Vulkan), {OURS_PREFILL} prefill</a> · <a href="benchmarks.html">Bosgame M5 pair: 58.2 tok/s decode, 1,284 tok/s prefill (StrixFold)</a> · <a href="benchmarks.html#measured">44.0 tok/s Flash-Next on 8060S</a> · <a href="benchmarks.html#measured">18.3 tok/s GLM Maya-S</a>. Second M5 pending.</p>
+<p class="pipeline"><span class="b measured">measured</span> <a href="benchmarks.html#measured">Our M5{', ' + OURS_WHEN if OURS_WHEN else ''}: {OURS_DECODE} tok/s Flash-Next decode on ROCm ({OURS_VK_DECODE} on Vulkan), {OURS_PREFILL} prefill</a> · <a href="benchmarks.html">Bosgame M5 pair: 58.2 tok/s decode, 1,284 tok/s prefill (StrixFold)</a> · <a href="benchmarks.html#measured">44.0 tok/s Flash-Next on 8060S</a> · <a href="benchmarks.html#measured">18.3 tok/s GLM Maya-S</a>.</p>
 <div class="start"><h2>Start here</h2><p>Three decisions cover most of the archive. The table below is the evidence; the catalog has every build and filter.</p>
 <div class="picks">
 <div class="pick"><span class="k">One M5</span><a href="models/qwen3-8-flash-next-gguf-ud-iq4-xs.html">Flash-Next IQ4_XS</a> or <a href="models/qwen3-8-flash-next-abliterated-gsq-rco-strata-gguf-gsq-rco.html">Strata IQ3_S</a><div class="small mut">~103 GB or ~93 GB; the fastest large model on one box.</div></div>
@@ -293,7 +307,7 @@ for m in MODELS:
     hint = next((v for k,v in RECIPE_HINT.items() if k.lower() in m['engine'].lower()), "recipes.html")
     fr = "".join(f"<tr><th scope='row'>{E(f['name'])}</th><td>{fitcell(m,f['id'])}</td><td class='small mut'>{E(f['budget_note'])}</td></tr>" for f in FLEET)
     bm = [b for b in BENCH['rows'] if b.get('model_id') == m['id']]
-    bench_html = bench_table(bm, link_models=False) if bm else '<p class="note">No measured benchmark for this build yet. The token/s figures above are estimates; the <a href="../benchmarks.html">Benchmarks page</a> has measured results for the closest builds and hardware.</p>'
+    bench_html = bench_table(bm, link_models=False, depth=1) if bm else '<p class="note">No measured benchmark for this build yet. The token/s figures above are estimates; the <a href="../benchmarks.html">Benchmarks page</a> has measured results for the closest builds and hardware.</p>'
     body=f"""<p class="small"><a href="../catalog.html">← Catalog</a></p><h1>{E(m['family'])}</h1><p class="lead">{E(m['quant_format'])} · <a href="{m['hf_url']}">{E(m['repo'])}</a>{tag(m)}</p>
 <p>{badge(m['status'])} {'<span class="b abl">abliterated</span>' if m['abliterated'] else ''} {'<span class="b nc">non-commercial</span>' if m['non_commercial'] else ''}</p>
 <div class="wrap"><table>
@@ -350,11 +364,11 @@ AGENT_N = catalog_count()
 measured = BENCH['rows']
 pending = BENCH['pending']
 pending_html = "".join(f'<div class="pick"><span class="k">{E(p["machine"])}</span>{E(p["reason"])}</div>' for p in pending)
-body=f"""<h1>Benchmarks</h1><p class="lead">Measured prefill and decode speed, with the hardware and the source. The first rows are ours: our Bosgame M5 runs on strix1, strix2 and the two machines linked over Thunderbolt. Each row records the backend and context and links to the run receipt (median of three). The rest are the best published measurements on M5-class hardware, plus Windows, Linux and CUDA references.</p>
+body=f"""<h1>Benchmarks</h1><p class="lead">Measured prefill and decode speed, with the hardware and the source. The first rows are ours: Bosgame M5 runs on strix1, strix2, and both machines together. Each row records the backend, the context, and a link to the run receipt. llama.cpp rows use the median of the repeats (three, or five on the warm Inkling 512 rerun). The Strata sample is a short server log, not a llama-bench row. The rest are the best published measurements on M5-class hardware, plus Windows, Linux and CUDA references.</p>
 <div class="cards stats">
 <div class="card"><div class="k">Measured rows</div><div class="v">{len(measured)}</div><div class="small mut">ours plus published sources</div></div>
 <div class="card"><div class="k">StrixFold M5 pair</div><div class="v">58.2</div><div class="small mut">decode tok/s; 1,284 prefill</div></div>
-<div class="card"><div class="k">Our M5 (strix1)</div><div class="v">{OURS_DECODE}</div><div class="small mut">decode tok/s, Flash-Next IQ4_XS on ROCm; {OURS_VK_DECODE} on Vulkan; {OURS_PREFILL} prefill</div></div>
+<div class="card"><div class="k">Our M5 (strix1)</div><div class="v">{OURS_DECODE}</div><div class="small mut">{(OURS_WHEN + ', ') if OURS_WHEN else ''}512-token prompt. Flash-Next IQ4_XS decode tok/s on ROCm; {OURS_VK_DECODE} on Vulkan; {OURS_PREFILL} prefill</div></div>
 <div class="card"><div class="k">Agent tasks</div><div class="v">{AGENT_N}</div><div class="small mut"><a href="#agent">routing receipts</a>, not scores</div></div>
 </div>
 <p class="note"><b>StrixFold</b> measured two Bosgame M5 pairs and a pair of Ryzen AI Halo boxes over USB4. <b>TensorFold</b> measured a single Strix Halo on ROCm. Neither is our hardware; our M5 measurements are in the rows marked ours. The site's token/s figures are theoretical ceilings; this page is the measured counterpart.</p>
@@ -378,9 +392,9 @@ llama-bench -m /models/official/unsloth-Qwen3.8-Flash-Next-UD-IQ4_XS/UD-IQ4_XS/Q
 # Same build, longer prompt; this is where KV cache and prefill show up
 llama-bench -m /models/.../Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00004.gguf -p 8192 -n 128 -ngl 99 -r 3
 
-# Two boxes, after rpc-server is running on box B
-rpc-server -H 192.168.12.72 -p 50052
-llama-bench -m /models/.../DeepSeek-V4.1-Flash-1017-GSQ-RCO-IQ1_M-00001-of-00006.gguf --rpc 192.168.12.72:50052 -p 512 -n 128 -ngl 99 -r 2</code></pre>
+# Two boxes, after rpc-server is running on the worker
+rpc-server -H &lt;worker-address&gt; -p 50052
+llama-bench -m /models/.../DeepSeek-V4.1-Flash-1017-GSQ-RCO-IQ1_M-00001-of-00006.gguf --rpc &lt;worker-address&gt;:50052 -p 512 -n 128 -ngl 99 -r 2</code></pre>
 <p class="small mut">Measure load time separately. The first token after a 16K prompt is not the same as steady-state decode, and a two-box result should report the link and the split.</p>
 <!--AGENT-->
 <h2 id="not">What this page is not</h2>

@@ -1108,7 +1108,7 @@
   },
   {
    "id": "strix1-flash-next-strata-iq3s-short-20261201",
-   "model_id": "qwen3-8-flash-next-strata-iq3-s",
+   "model_id": "qwen3-8-flash-next-abliterated-gsq-rco-strata-gguf-gsq-rco",
    "model": "Qwen3.8 Flash-Next GSQ-RCO IQ3_S",
    "context": "one 59-token prompt, 37 generated tokens, Strata server log, ctx 16384",
    "prefill_tok_s": null,
@@ -1133,7 +1133,7 @@
   },
   {
    "machine": "MacBook Pro M4 Max / Mac mini M4",
-   "reason": "No clean local result yet. The same test should run on Metal before the M5 arrives."
+   "reason": "No clean local result yet. The same test should run on Metal."
   },
   {
    "machine": "Full 262K context",
