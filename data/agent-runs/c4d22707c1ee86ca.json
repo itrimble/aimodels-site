@@ -1,0 +1,13 @@
+{
+ "id": "c4d22707c1ee86ca",
+ "benchmark": "character-voice",
+ "title": "Can the NPC Stay in Character?",
+ "host": "strix2",
+ "selected_model": "qwen27b-q4k",
+ "returned_model": "qwen27b-q4k",
+ "prompt_sha256": "98d6e268df1f210a1032aeffdf68c5c339f22e3e3df61a37b332a8a0560667e9",
+ "routed": true,
+ "kind": "routing-smoke",
+ "note": "Routing smoke test. The prompt reached this model. This is not a quality score, and the reply is not stored.",
+ "saved_at": "2026-11-25T21:26:31Z"
+}

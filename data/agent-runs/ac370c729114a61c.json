@@ -1,0 +1,13 @@
+{
+ "id": "ac370c729114a61c",
+ "benchmark": "tombstone-run",
+ "title": "The Level Remembers Every Failure",
+ "host": "strix1",
+ "selected_model": "qwen27b-q6k",
+ "returned_model": "qwen27b-q6k",
+ "prompt_sha256": "816ef388e0f99a04a05526e585466bfdb5f990ebeb6e585e50fcd6990a610010",
+ "routed": true,
+ "kind": "routing-smoke",
+ "note": "Routing smoke test. The prompt reached this model. This is not a quality score, and the reply is not stored.",
+ "saved_at": "2026-11-25T21:29:24Z"
+}

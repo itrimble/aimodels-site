@@ -1,0 +1,13 @@
+{
+ "id": "940042c254add2ef",
+ "benchmark": "last-shift-fps",
+ "title": "The Last Shift",
+ "host": "strix1",
+ "selected_model": "inkling2-mini-agent",
+ "returned_model": "inkling2-mini-agent",
+ "prompt_sha256": "c9ddb158964cdcf6dcb507ce1579cd8520e133b6aa0026635ade0e89918c28fc",
+ "routed": true,
+ "kind": "routing-smoke",
+ "note": "Routing smoke test. The prompt reached this model. This is not a quality score, and the reply is not stored.",
+ "saved_at": "2026-11-26T00:55:39Z"
+}

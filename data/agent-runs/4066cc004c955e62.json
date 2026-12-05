@@ -1,0 +1,13 @@
+{
+ "id": "4066cc004c955e62",
+ "benchmark": "noisy-subtitles",
+ "title": "Subtitles That Survive the Arcade",
+ "host": "strix2",
+ "selected_model": "qwen27b-q4k",
+ "returned_model": "qwen27b-q4k",
+ "prompt_sha256": "9049b7071c1fdd084234c033f509d6a239a0577faf234a7d5d8cd6e1762d8fec",
+ "routed": true,
+ "kind": "routing-smoke",
+ "note": "Routing smoke test. The prompt reached this model. This is not a quality score, and the reply is not stored.",
+ "saved_at": "2026-11-25T21:26:21Z"
+}

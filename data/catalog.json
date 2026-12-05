@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-21 16:12:59 CST",
+ "generated": "2026-12-05 15:45:00 CST",
  "method": {
   "memory": "Estimated memory = resident weight bytes x 1.05 + 4 GB (runtime + about 32K tokens of KV cache) for LLMs; media = files + 4 GB, an upper bound since ComfyUI/Diffusers offload components. Estimates, not measurements.",
   "tok_s": "Token/s = memory bandwidth / (active params x bits-per-weight / 8). Bits-per-weight = GGUF bytes x 8 / GGUF parameter count. This is a theoretical ceiling for generation; real numbers are usually well below it. Two-box figures take off 18% for RPC only when the model does not fit one box (otherwise run it on one box). Not given where active params are unknown or the model needs conversion.",
@@ -9,7 +9,7 @@
   {
    "id": "m5x1",
    "name": "Bosgame M5 (x1)",
-   "status": "planned",
+   "status": "owned",
    "cpu": "AMD Ryzen AI Max+ 395 (16C/32T)",
    "gpu": "Radeon 8060S iGPU (40 CU, RDNA 3.5)",
    "ram": "128 GB LPDDR5X unified",
@@ -18,12 +18,12 @@
    "budget_gb": 108,
    "offload_gb": 118,
    "budget_note": "~108-110 GB GPU-usable on Linux with GTT raised (96 GB cap on Windows). Fit budget used here: 108 GB.",
-   "src": "MANIFEST hardware notes; AI Budget Build more-hardware.json"
+   "src": "Live lab router /health and machine probe, 5 Dec 2026 (ROCm 10.2)"
   },
   {
    "id": "m5x2",
    "name": "Bosgame M5 (x2, RPC)",
-   "status": "planned",
+   "status": "owned",
    "cpu": "2x Ryzen AI Max+ 395",
    "gpu": "2x Radeon 8060S over llama.cpp RPC (USB4 or 10GbE)",
    "ram": "2x128 GB",
@@ -32,7 +32,7 @@
    "budget_gb": 210,
    "offload_gb": 225,
    "budget_note": "~200-225 GB usable across two nodes. Fit budget used here: 210 GB; 210-225 GB = tight.",
-   "src": "MANIFEST hardware notes (aifinitee, WillItRunAI)"
+   "src": "Live lab router /health and machine probe, 5 Dec 2026 (two Thunderbolt links)"
   },
   {
    "id": "mbp",
@@ -2445,6 +2445,246 @@
     }
    },
    "params_source": "https://huggingface.co/Qwen/Qwen-Image-2.1"
+  },
+  {
+   "repo": "Qwen/Qwen4-35B-A3B",
+   "hf_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+   "publisher": "Qwen",
+   "family": "Qwen4-35B-A3B",
+   "modality": "text+vision LLM",
+   "kind": "lab",
+   "params_total_b": 56.38,
+   "params_active_b": 3.4,
+   "moe": true,
+   "gguf_params_b": 56.38,
+   "params_note": "56.4B total, 3.4B active (GGUF header read by the lab probe, 5 Dec 2026). 256 experts, 8 per token; 21.0B of the parameters are n-gram lookup tables. Native context 1,048,576; the lab preset serves 262,144.",
+   "params_source": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+   "quant_format": "UD-Q4_K_XL GGUF (2 shards; the second holds the n-gram table) + BF16 mmproj",
+   "size_bytes": 37142186528,
+   "size_gib": 34.59,
+   "resident_bytes": 37142186528,
+   "license": "apache-2.0",
+   "license_note": "Apache 2.0: commercial OK.",
+   "non_commercial": false,
+   "abliterated": false,
+   "public_folder": "lab",
+   "status": "done",
+   "engine": "Gufo 0.40.0 (ROCm container), MTP head, vision",
+   "notes": "On both strix boxes, not in the NAS archive. Size, parameters and context are the live lab catalog's file bytes and GGUF header (5 Dec 2026). The pinned everyday model on both boxes. Gufo's figures are 58 tok/s plain and 82 with MTP, flat to 32K context; those are the vendor's, not our measurement.",
+   "context_native": 1048576,
+   "fit_note": "Estimate uses the 34.6 GiB resident file set; the second shard is an n-gram table.",
+   "est_memory_gb": 40.3,
+   "id": "qwen4-35b-a3b",
+   "fit": {
+    "m5x1": {
+     "verdict": "fits",
+     "est_tok_s": null
+    },
+    "m5x2": {
+     "verdict": "fits",
+     "est_tok_s": null
+    },
+    "mbp": {
+     "verdict": "no",
+     "est_tok_s": null
+    },
+    "mini": {
+     "verdict": "no",
+     "est_tok_s": null
+    },
+    "omarchy": {
+     "verdict": "after-RAM-upgrade",
+     "est_tok_s": null
+    },
+    "nas": {
+     "verdict": "no",
+     "est_tok_s": null
+    },
+    "neo": {
+     "verdict": "unknown",
+     "est_tok_s": null
+    }
+   }
+  },
+  {
+   "repo": "ornith-ai/Ornith-1.5-35B-A3B",
+   "hf_url": "https://huggingface.co/ornith-ai/Ornith-1.5-35B-A3B",
+   "publisher": "ornith-ai",
+   "family": "Ornith 1.5 35B-A3B",
+   "modality": "text+vision LLM",
+   "kind": "lab",
+   "params_total_b": 35.51,
+   "params_active_b": 3.01,
+   "moe": true,
+   "gguf_params_b": 35.51,
+   "params_note": "35.5B total, 3.0B active (GGUF header, 5 Dec 2026). qwen35moe: 256 experts, 8 per token, full attention every fourth layer. Native context 262,144.",
+   "params_source": "https://huggingface.co/ornith-ai/Ornith-1.5-35B-A3B",
+   "quant_format": "Q8_0 GGUF + BF16 mmproj",
+   "size_bytes": 38704971520,
+   "size_gib": 36.05,
+   "resident_bytes": 38704971520,
+   "license": "mit",
+   "license_note": "MIT: commercial OK.",
+   "non_commercial": false,
+   "abliterated": false,
+   "public_folder": "lab",
+   "status": "done",
+   "engine": "llama.cpp (Vulkan, flash attention, Q8 KV)",
+   "notes": "On both strix boxes, not in the NAS archive. A 4 Dec 2026 lab preset, no draft model. Size and parameters are the live lab catalog's file bytes and GGUF header (5 Dec 2026).",
+   "context_native": 262144,
+   "fit_note": null,
+   "est_memory_gb": 41.8,
+   "id": "ornith-35b",
+   "fit": {
+    "m5x1": {
+     "verdict": "fits",
+     "est_tok_s": null
+    },
+    "m5x2": {
+     "verdict": "fits",
+     "est_tok_s": null
+    },
+    "mbp": {
+     "verdict": "no",
+     "est_tok_s": null
+    },
+    "mini": {
+     "verdict": "no",
+     "est_tok_s": null
+    },
+    "omarchy": {
+     "verdict": "after-RAM-upgrade",
+     "est_tok_s": null
+    },
+    "nas": {
+     "verdict": "no",
+     "est_tok_s": null
+    },
+    "neo": {
+     "verdict": "unknown",
+     "est_tok_s": null
+    }
+   }
+  },
+  {
+   "repo": "ornith-ai/Ornith-1.5-35B-A3B",
+   "hf_url": "https://huggingface.co/ornith-ai/Ornith-1.5-35B-A3B",
+   "publisher": "ornith-ai",
+   "family": "Ornith 1.5 35B-A3B (MTP)",
+   "modality": "text LLM",
+   "kind": "lab",
+   "params_total_b": 35.51,
+   "params_active_b": 3.01,
+   "moe": true,
+   "gguf_params_b": 35.51,
+   "params_note": "35.5B total, 3.0B active (GGUF header, 5 Dec 2026). qwen35moe, same weights as ornith-35b, with the model's own MTP head as the draft (n=2). Native context 262,144.",
+   "params_source": "https://huggingface.co/ornith-ai/Ornith-1.5-35B-A3B",
+   "quant_format": "Q8_0 GGUF, own MTP draft head (n=2), no mmproj",
+   "size_bytes": 37802149280,
+   "size_gib": 35.21,
+   "resident_bytes": 37802149280,
+   "license": "mit",
+   "license_note": "MIT: commercial OK.",
+   "non_commercial": false,
+   "abliterated": false,
+   "public_folder": "lab",
+   "status": "done",
+   "engine": "llama.cpp (Vulkan, flash attention, Q8 KV, MTP draft)",
+   "notes": "On both strix boxes, not in the NAS archive. Same weights as ornith-35b with Ornith's own MTP head as the draft; no vision. A 4 Dec 2026 lab preset. Size and parameters are the live lab catalog's file bytes and GGUF header (5 Dec 2026).",
+   "context_native": 262144,
+   "fit_note": null,
+   "est_memory_gb": 41.0,
+   "id": "ornith-35b-mtp",
+   "fit": {
+    "m5x1": {
+     "verdict": "fits",
+     "est_tok_s": null
+    },
+    "m5x2": {
+     "verdict": "fits",
+     "est_tok_s": null
+    },
+    "mbp": {
+     "verdict": "no",
+     "est_tok_s": null
+    },
+    "mini": {
+     "verdict": "no",
+     "est_tok_s": null
+    },
+    "omarchy": {
+     "verdict": "after-RAM-upgrade",
+     "est_tok_s": null
+    },
+    "nas": {
+     "verdict": "no",
+     "est_tok_s": null
+    },
+    "neo": {
+     "verdict": "unknown",
+     "est_tok_s": null
+    }
+   }
+  },
+  {
+   "repo": "RecursiveSI/flint-v1.1-int4",
+   "hf_url": "https://huggingface.co/RecursiveSI/flint-v1.1-int4",
+   "publisher": "RecursiveSI",
+   "family": "Flint v1.1 40B-A2.5B",
+   "modality": "text LLM",
+   "kind": "lab",
+   "params_total_b": 40.0,
+   "params_active_b": 2.5,
+   "moe": true,
+   "gguf_params_b": 40.0,
+   "params_note": "40B total, 2.5B active (preset note). Recursive Flint v1.1 int4; no GGUF header read by the probe, so the active count is the publisher's.",
+   "params_source": "https://huggingface.co/RecursiveSI/flint-v1.1-int4",
+   "quant_format": "int4 (Flint v1.1, Halogen preview image)",
+   "size_bytes": 25065307187,
+   "size_gib": 23.34,
+   "resident_bytes": 25065307187,
+   "license": "apache-2.0",
+   "license_note": "Apache 2.0: commercial OK.",
+   "non_commercial": false,
+   "abliterated": false,
+   "public_folder": "lab",
+   "status": "done",
+   "engine": "Halogen 0.21.0 Flint preview (ROCm)",
+   "notes": "On both strix boxes, not in the NAS archive. A 4 Dec 2026 lab preset: prompt-lookup drafting on greedy requests, text only. Halogen's figures are about 110 tok/s decode and about 225 total at four requests; those are the vendor's, not our measurement.",
+   "context_native": 262144,
+   "fit_note": null,
+   "est_memory_gb": 28.5,
+   "id": "halogen-flint",
+   "fit": {
+    "m5x1": {
+     "verdict": "fits",
+     "est_tok_s": null
+    },
+    "m5x2": {
+     "verdict": "fits",
+     "est_tok_s": null
+    },
+    "mbp": {
+     "verdict": "offload",
+     "est_tok_s": null
+    },
+    "mini": {
+     "verdict": "no",
+     "est_tok_s": null
+    },
+    "omarchy": {
+     "verdict": "after-RAM-upgrade",
+     "est_tok_s": null
+    },
+    "nas": {
+     "verdict": "no",
+     "est_tok_s": null
+    },
+    "neo": {
+     "verdict": "unknown",
+     "est_tok_s": null
+    }
+   }
   }
  ],
  "on_device": {
@@ -3364,5 +3604,8 @@
    }
   ],
   "total_unique_bytes": 277355009251
- }
+ },
+ "lab_catalog_read": "2026-12-05T15:39:00-06:00",
+ "archive_inventory_generated": "2026-11-21 16:12:59 CST",
+ "lab_fleet_note": "Two live boxes, 27 presets on each (strix1 and strix2). The four newest builds are in this catalog; the rest live on the boxes only."
 }

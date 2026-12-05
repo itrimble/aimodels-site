@@ -1,0 +1,13 @@
+{
+ "id": "cb4cd364f192a2cb",
+ "benchmark": "lantern-workshop",
+ "title": "Lantern Workshop: From Sketch to Real 3D",
+ "host": "strix1",
+ "selected_model": "inkling2-mini",
+ "returned_model": "inkling2-mini",
+ "prompt_sha256": "2bc9c3efa8bfcba4794a531b9765b9a3c05031664bcafcebaed8650fa7ae0eef",
+ "routed": true,
+ "kind": "routing-smoke",
+ "note": "Routing smoke test. The prompt reached this model. This is not a quality score, and the reply is not stored.",
+ "saved_at": "2026-11-25T21:34:01Z"
+}

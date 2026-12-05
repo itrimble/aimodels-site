@@ -1,0 +1,13 @@
+{
+ "id": "d546c9f49a7f2b5d",
+ "benchmark": "gameplay-qa",
+ "title": "Catch the Bug With a Replay",
+ "host": "strix1",
+ "selected_model": "mellum",
+ "returned_model": "mellum",
+ "prompt_sha256": "0adba05fd459b819be7ed9a710dc691ca2015fb24f00ce47b57104edf27321be",
+ "routed": true,
+ "kind": "routing-smoke",
+ "note": "Routing smoke test. The prompt reached this model. This is not a quality score, and the reply is not stored.",
+ "saved_at": "2026-11-25T20:49:32Z"
+}

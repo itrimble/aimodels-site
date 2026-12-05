@@ -1,0 +1,13 @@
+{
+ "id": "96e2c266455aeb3f",
+ "benchmark": "comfyui-game-trailer",
+ "title": "ComfyUI: Make Three Shots Look Like One Game",
+ "host": "strix2",
+ "selected_model": "gemma4-heretic-q8",
+ "returned_model": "gemma4-heretic-q8",
+ "prompt_sha256": "2c0de5b5437dc292e61a56a9a8783f6edcd4bb531c188abbfe99151e66b44fda",
+ "routed": true,
+ "kind": "routing-smoke",
+ "note": "Routing smoke test. The prompt reached this model. This is not a quality score, and the reply is not stored.",
+ "saved_at": "2026-11-25T21:32:33Z"
+}

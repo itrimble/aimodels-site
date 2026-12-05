@@ -1,0 +1,13 @@
+{
+ "id": "59a2f5a71e6a38d3",
+ "benchmark": "cpp-typing-tutor",
+ "title": "C++ Typing Tutor: Beat Your Ghost",
+ "host": "strix2",
+ "selected_model": "qwen27b-q4k",
+ "returned_model": "qwen27b-q4k",
+ "prompt_sha256": "e5e68ad22a8fb611422c2168bf32eb8e3f674c4bb6a7722ed49a29aa4cdab502",
+ "routed": true,
+ "kind": "routing-smoke",
+ "note": "Routing smoke test. The prompt reached this model. This is not a quality score, and the reply is not stored.",
+ "saved_at": "2026-11-25T21:23:40Z"
+}

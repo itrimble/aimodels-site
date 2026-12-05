@@ -1,0 +1,13 @@
+{
+ "id": "953d44ef71c67be3",
+ "benchmark": "kanban-board",
+ "title": "Kanban: Run My Actual Shoot",
+ "host": "strix1",
+ "selected_model": "inkling2-mini",
+ "returned_model": "inkling2-mini",
+ "prompt_sha256": "0c7b401c111684195d5ea805003adc3b6e9666d17fb8f71ec39d88bc5f86d119",
+ "routed": true,
+ "kind": "routing-smoke",
+ "note": "Routing smoke test. The prompt reached this model. This is not a quality score, and the reply is not stored.",
+ "saved_at": "2026-11-25T21:34:28Z"
+}

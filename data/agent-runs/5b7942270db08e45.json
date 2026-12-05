@@ -1,0 +1,13 @@
+{
+ "id": "5b7942270db08e45",
+ "benchmark": "lantern-workshop",
+ "title": "Lantern Workshop: From Sketch to Real 3D",
+ "host": "strix1",
+ "selected_model": "mellum",
+ "returned_model": "mellum",
+ "prompt_sha256": "2bc9c3efa8bfcba4794a531b9765b9a3c05031664bcafcebaed8650fa7ae0eef",
+ "routed": true,
+ "kind": "routing-smoke",
+ "note": "Routing smoke test. The prompt reached this model. This is not a quality score, and the reply is not stored.",
+ "saved_at": "2026-11-25T20:49:16Z"
+}

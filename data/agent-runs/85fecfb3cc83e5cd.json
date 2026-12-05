@@ -1,0 +1,13 @@
+{
+ "id": "85fecfb3cc83e5cd",
+ "benchmark": "godot-blackout",
+ "title": "Godot: Blackout on Platform 7",
+ "host": "strix2",
+ "selected_model": "gemma4-heretic-q6k",
+ "returned_model": "gemma4-heretic-q6k",
+ "prompt_sha256": "d4363704c91dccf1086c53fd457c77c6de32e710c75a959c357b7111d64d9ac2",
+ "routed": true,
+ "kind": "routing-smoke",
+ "note": "Routing smoke test. The prompt reached this model. This is not a quality score, and the reply is not stored.",
+ "saved_at": "2026-11-25T21:29:48Z"
+}

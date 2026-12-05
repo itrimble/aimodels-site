@@ -1,0 +1,13 @@
+{
+ "id": "ad4fe73475fbf68c",
+ "benchmark": "kanban-board",
+ "title": "Kanban: Run My Actual Shoot",
+ "host": "strix1",
+ "selected_model": "qwen27b-q6k",
+ "returned_model": "qwen27b-q6k",
+ "prompt_sha256": "0c7b401c111684195d5ea805003adc3b6e9666d17fb8f71ec39d88bc5f86d119",
+ "routed": true,
+ "kind": "routing-smoke",
+ "note": "Routing smoke test. The prompt reached this model. This is not a quality score, and the reply is not stored.",
+ "saved_at": "2026-11-25T21:29:40Z"
+}

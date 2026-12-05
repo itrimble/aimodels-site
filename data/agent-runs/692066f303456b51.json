@@ -1,0 +1,13 @@
+{
+ "id": "692066f303456b51",
+ "benchmark": "sand-machine",
+ "title": "Sand Machine: Build a Working Factory",
+ "host": "strix2",
+ "selected_model": "flash-next-strata",
+ "returned_model": "flash-next-strata",
+ "prompt_sha256": "06e9984a125306f9cadd9503af98ea3086e6b26d3fa20e99c76c231e315a8e85",
+ "routed": true,
+ "kind": "routing-smoke",
+ "note": "Routing smoke test. The prompt reached this model. This is not a quality score, and the reply is not stored.",
+ "saved_at": "2026-11-25T22:36:57Z"
+}

@@ -1,0 +1,13 @@
+{
+ "id": "e06c7211b537ead4",
+ "benchmark": "strategy-crisis",
+ "title": "Strategy Room: Survive Three Bad Headlines",
+ "host": "strix2",
+ "selected_model": "qwen27b-q4k",
+ "returned_model": "qwen27b-q4k",
+ "prompt_sha256": "a9d3dfe0521ee9ca814857464123773f1841669e55c1691e17309b630e309ce8",
+ "routed": true,
+ "kind": "routing-smoke",
+ "note": "Routing smoke test. The prompt reached this model. This is not a quality score, and the reply is not stored.",
+ "saved_at": "2026-11-25T21:25:27Z"
+}

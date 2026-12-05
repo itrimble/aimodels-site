@@ -1,0 +1,13 @@
+{
+ "id": "0f313ad6e9272002",
+ "benchmark": "prism-live-mix",
+ "title": "Reactive Arcade: Hear the Combo",
+ "host": "strix1",
+ "selected_model": "gemma4-heretic",
+ "returned_model": "gemma4-heretic",
+ "prompt_sha256": "38b21cc308d8b3dd72d8db35870e6ccc0027e111e5c6a17cdd0c315d4724f788",
+ "routed": true,
+ "kind": "routing-smoke",
+ "note": "Routing smoke test. The prompt reached this model. This is not a quality score, and the reply is not stored.",
+ "saved_at": "2026-11-25T21:23:49Z"
+}

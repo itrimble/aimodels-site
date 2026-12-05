@@ -1,0 +1,13 @@
+{
+ "id": "c00011bf6cf86a7e",
+ "benchmark": "ad-in-a-minute",
+ "title": "From Asset Folder to Watchable Trailer",
+ "host": "strix1",
+ "selected_model": "qwen27b-q6k",
+ "returned_model": "qwen27b-q6k",
+ "prompt_sha256": "b00d2f1a4bcfcfff4e65b4d72bbb728ea952d9fffc1e56d526c943b4b75258af",
+ "routed": true,
+ "kind": "routing-smoke",
+ "note": "Routing smoke test. The prompt reached this model. This is not a quality score, and the reply is not stored.",
+ "saved_at": "2026-11-25T21:30:12Z"
+}

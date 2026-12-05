@@ -1,0 +1,13 @@
+{
+ "id": "08664a2aa0e9f13c",
+ "benchmark": "gameplay-qa",
+ "title": "Catch the Bug With a Replay",
+ "host": "strix1",
+ "selected_model": "gemma4-heretic",
+ "returned_model": "gemma4-heretic",
+ "prompt_sha256": "0adba05fd459b819be7ed9a710dc691ca2015fb24f00ce47b57104edf27321be",
+ "routed": true,
+ "kind": "routing-smoke",
+ "note": "Routing smoke test. The prompt reached this model. This is not a quality score, and the reply is not stored.",
+ "saved_at": "2026-11-25T21:24:32Z"
+}

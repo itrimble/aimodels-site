@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-25",
+ "generated": "2026-12-05",
  "kind": "agent-task-catalog",
  "source": "Local AI Benchmark Suite catalog. Prompt files are not published. prompt_sha256 is SHA-256 of the prompt file bytes. A saved run is a routing receipt, not a quality score.",
  "benchmarks": [
@@ -138,7 +138,7 @@
   },
   {
    "id": "two-box-finale",
-   "title": "Two Strix Boxes vs. One: Deliver the Episode",
+   "title": "Two Workers vs. One: Deliver the Episode",
    "prompt": "prompts/20-two-box-finale.md",
    "fixture": "bosgame and aimodels-site",
    "prompt_sha256": "8d494e075335a7b0b58db5c1f5e669df5bcae169877739b8aca57f9c142bbc5b"

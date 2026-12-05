@@ -1,0 +1,13 @@
+{
+ "id": "582bf2e9c1b14116",
+ "benchmark": "godot-golf",
+ "title": "Godot: The One-Shot Golf Challenge",
+ "host": "strix1",
+ "selected_model": "inkling2-mini",
+ "returned_model": "inkling2-mini",
+ "prompt_sha256": "e1103b906669552da5b03608f2651ed645446b2c8bda05188b8f7a875dbe23b1",
+ "routed": true,
+ "kind": "routing-smoke",
+ "note": "Routing smoke test. The prompt reached this model. This is not a quality score, and the reply is not stored.",
+ "saved_at": "2026-11-25T21:35:16Z"
+}

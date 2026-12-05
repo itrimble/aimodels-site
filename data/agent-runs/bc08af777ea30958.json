@@ -1,0 +1,13 @@
+{
+ "id": "bc08af777ea30958",
+ "benchmark": "dungeon-daily",
+ "title": "Daily Dungeon: Same Seed, Different Escape",
+ "host": "strix2",
+ "selected_model": "gemma4-heretic-q8",
+ "returned_model": "gemma4-heretic-q8",
+ "prompt_sha256": "317c3ff293a5273e17cf1bcf5a1b5852016959e226480fc7298d9fd64458978e",
+ "routed": true,
+ "kind": "routing-smoke",
+ "note": "Routing smoke test. The prompt reached this model. This is not a quality score, and the reply is not stored.",
+ "saved_at": "2026-11-25T21:31:24Z"
+}

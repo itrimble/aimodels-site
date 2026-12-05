@@ -1,0 +1,13 @@
+{
+ "id": "46333e1b6b656b2f",
+ "benchmark": "comfyui-damage-states",
+ "title": "ComfyUI: The Same World Before and After the Flood",
+ "host": "strix2",
+ "selected_model": "flash-next-strata",
+ "returned_model": "flash-next-strata",
+ "prompt_sha256": "271d6d308f826961c8cd8cbaa3daf8a769a3b065f9ee7c7d627c33c615913983",
+ "routed": true,
+ "kind": "routing-smoke",
+ "note": "Routing smoke test. The prompt reached this model. This is not a quality score, and the reply is not stored.",
+ "saved_at": "2026-11-25T22:38:17Z"
+}

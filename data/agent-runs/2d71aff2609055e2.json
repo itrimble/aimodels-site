@@ -1,0 +1,13 @@
+{
+ "id": "2d71aff2609055e2",
+ "benchmark": "kanban-board",
+ "title": "Kanban: Run My Actual Shoot",
+ "host": "strix2",
+ "selected_model": "flash-next-strata",
+ "returned_model": "flash-next-strata",
+ "prompt_sha256": "0c7b401c111684195d5ea805003adc3b6e9666d17fb8f71ec39d88bc5f86d119",
+ "routed": true,
+ "kind": "routing-smoke",
+ "note": "Routing smoke test. The prompt reached this model. This is not a quality score, and the reply is not stored.",
+ "saved_at": "2026-11-25T22:37:29Z"
+}

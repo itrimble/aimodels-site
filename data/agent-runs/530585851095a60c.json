@@ -1,0 +1,13 @@
+{
+ "id": "530585851095a60c",
+ "benchmark": "cpp-voxel",
+ "title": "C++ Voxel Storm: Dig to Shelter",
+ "host": "strix1",
+ "selected_model": "gemma4-heretic",
+ "returned_model": "gemma4-heretic",
+ "prompt_sha256": "28fcffb4d18424d933c6746b6e1c64b94e99d816e4d4c9bd20b575457cf278c9",
+ "routed": true,
+ "kind": "routing-smoke",
+ "note": "Routing smoke test. The prompt reached this model. This is not a quality score, and the reply is not stored.",
+ "saved_at": "2026-11-25T21:23:33Z"
+}

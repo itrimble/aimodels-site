@@ -1,0 +1,13 @@
+{
+ "id": "5b298529e902dc9e",
+ "benchmark": "comfy-golf",
+ "title": "Comfy Golf: The Island Green",
+ "host": "strix2",
+ "selected_model": "flash-next",
+ "returned_model": "flash-next",
+ "prompt_sha256": "0af419eccd5c921f9398412e167e616301ddd80db203dc5b52487ff0521a8106",
+ "routed": true,
+ "kind": "routing-smoke",
+ "note": "Routing smoke test. The prompt reached this model. This is not a quality score, and the reply is not stored.",
+ "saved_at": "2026-11-25T21:40:59Z"
+}

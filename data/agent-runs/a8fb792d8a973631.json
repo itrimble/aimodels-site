@@ -1,0 +1,13 @@
+{
+ "id": "a8fb792d8a973631",
+ "benchmark": "last-shift-fps",
+ "title": "The Last Shift",
+ "host": "strix2",
+ "selected_model": "flash-next-strata",
+ "returned_model": "flash-next-strata",
+ "prompt_sha256": "c9ddb158964cdcf6dcb507ce1579cd8520e133b6aa0026635ade0e89918c28fc",
+ "routed": true,
+ "kind": "routing-smoke",
+ "note": "Routing smoke test. The prompt reached this model. This is not a quality score, and the reply is not stored.",
+ "saved_at": "2026-11-25T22:36:03Z"
+}

@@ -1,0 +1,13 @@
+{
+ "id": "64cb4901892efee3",
+ "benchmark": "last-shift-fps",
+ "title": "The Last Shift",
+ "host": "strix2",
+ "selected_model": "qwen27b-q4k",
+ "returned_model": "qwen27b-q4k",
+ "prompt_sha256": "c9ddb158964cdcf6dcb507ce1579cd8520e133b6aa0026635ade0e89918c28fc",
+ "routed": true,
+ "kind": "routing-smoke",
+ "note": "Routing smoke test. The prompt reached this model. This is not a quality score, and the reply is not stored.",
+ "saved_at": "2026-11-25T21:23:15Z"
+}

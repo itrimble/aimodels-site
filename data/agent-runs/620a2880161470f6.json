@@ -1,0 +1,13 @@
+{
+ "id": "620a2880161470f6",
+ "benchmark": "last-train-below-trailer",
+ "title": "Movie Trailer: Last Train Below",
+ "host": "strix2",
+ "selected_model": "qwen27b-q4k",
+ "returned_model": "qwen27b-q4k",
+ "prompt_sha256": "2b258110e865b13d82d9ff20edcd7b9c43eb7e97a033ed34587fbbfc955ac35a",
+ "routed": true,
+ "kind": "routing-smoke",
+ "note": "Routing smoke test. The prompt reached this model. This is not a quality score, and the reply is not stored.",
+ "saved_at": "2026-11-25T21:27:37Z"
+}

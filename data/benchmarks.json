@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01",
+ "generated": "2026-12-05",
  "method": "Rows marked 'ours' are our own runs on Bosgame M5 systems, with the llama-bench run receipt linked as the source. All other rows are measured results from published sources, not our own benchmarks. decode_tok_s is token generation speed; prefill_tok_s is prompt processing; ttft_s is time to first token. Context matters: a result at 4K is not a result at 128K. A missing prefill cell means the source did not report it, not that it is zero.",
  "rows": [
   {
@@ -1142,6 +1142,10 @@
   {
    "machine": "Image, video and TTS",
    "reason": "The page measures LLM token speed. Diffusion steps, video frames and real-time speech need their own benchmarks."
+  },
+  {
+   "machine": "Qwen4-35B-A3B, Flint v1.1, Ornith 1.5 35B (both presets)",
+   "reason": "They have agent-run receipts but no llama-bench row at a fixed context and repeat count yet, so this page publishes no decode or prefill figure for them. Their agent scores and routing checks stay on their own records, not here."
   }
  ]
 }

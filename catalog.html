@@ -8,11 +8,11 @@
 <link rel="stylesheet" href="style.css"></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header><nav class="nav" aria-label="Primary"><a class="brand" href="index.html">Remnant <span>AI Models</span></a><a class="l" href="index.html">Overview</a><a class="l on" href="catalog.html" aria-current="page">Catalog</a><a class="l" href="fleet.html">Fleet & fit</a><a class="l" href="benchmarks.html">Benchmarks</a><a class="l" href="recipes.html">Recipes</a><a class="l" href="use-cases.html">Use cases</a><a class="l" href="licenses.html">Licenses</a></nav></header>
-<main id="main" tabindex="-1"><h1>Full catalog</h1><p class="lead">All 39 builds. Every listed build is on the NAS. Filter by modality, license, abliteration, or which machine it fits.</p>
+<main id="main" tabindex="-1"><h1>Full catalog</h1><p class="lead">All 43 builds. Every listed build is either on the NAS or on the lab boxes. 4 lab builds live on the Strix boxes, not the NAS archive. Filter by modality, license, abliteration, or which machine it fits.</p>
 <h2>Archive builds</h2>
 <div class="filters" role="search" aria-label="Filter the archive builds">
 <label class="filter" for="q"><span>Search</span><input id="q" type="search" placeholder="Name, repo or family" autocomplete="off"></label>
-<label class="filter" for="mod"><span>Modality</span><select id="mod"><option value="">All modalities</option><option>embeddings</option><option>image generation/editing</option><option>image-to-video</option><option>image/text-to-video</option><option>lyrics-to-music</option><option>speech-to-text</option><option>text LLM (code)</option><option>text+vision LLM</option><option>text-to-image</option><option>text-to-image + editing</option><option>text-to-image LoRA archive</option><option>text-to-music</option><option>text-to-speech</option><option>text-to-speech (voice clone)</option><option>text-to-video</option><option>text/image-to-video</option><option>video/image upscaling</option></select></label>
+<label class="filter" for="mod"><span>Modality</span><select id="mod"><option value="">All modalities</option><option>embeddings</option><option>image generation/editing</option><option>image-to-video</option><option>image/text-to-video</option><option>lyrics-to-music</option><option>speech-to-text</option><option>text LLM</option><option>text LLM (code)</option><option>text+vision LLM</option><option>text-to-image</option><option>text-to-image + editing</option><option>text-to-image LoRA archive</option><option>text-to-music</option><option>text-to-speech</option><option>text-to-speech (voice clone)</option><option>text-to-video</option><option>text/image-to-video</option><option>video/image upscaling</option></select></label>
 <label class="filter" for="lic"><span>License</span><select id="lic"><option value="">All licenses</option><option>apache-2.0</option><option>cc-by-nc-4.0</option><option>fish-audio-research-license</option><option>flux-kommunity-license</option><option>ltx-2.x-community-license-agreement</option><option>mit</option><option>qwen-community-1.0</option><option>qwen-research</option><option>tencent-hunyuan-community</option><option>unknown</option><option value="__nc">Non-commercial only</option></select></label>
 <label class="filter" for="fit"><span>Fits on</span><select id="fit"><option value="">Any machine</option><option value="m5x1">Bosgame M5 (x1)</option><option value="m5x2">Bosgame M5 (x2, RPC)</option><option value="mbp">MacBook Pro (M4 Max)</option><option value="mini">Mac mini (M4)</option><option value="omarchy">omarchy (AMD desktop)</option><option value="nas">Ugreen DXP2800 NAS</option><option value="neo">MacBook Neo</option></select></label>
 <label class="filter" for="abl"><span>Abliterated</span><select id="abl"><option value="">Any</option><option value="yes">Abliterated only</option><option value="no">Not abliterated</option></select></label>
@@ -449,6 +449,50 @@
 <td class="num" data-label="Size (GiB)">4.29 GiB</td>
 <td data-label="Est. memory">~8.6 GB</td>
 <td data-label="License">qwen-research <span class="b nc">non-commercial</span></td>
+<td class="col-opt" data-label="Abliterated">no</td>
+<td class="col-opt" data-label="Status"><span class="b done">done</span></td>
+<td data-label="M5 ×1"><span class="b fits">Fits</span></td>
+<td data-label="M5 ×2"><span class="b fits">Fits</span></td></tr><tr data-mod="text+vision LLM" data-lic="apache-2.0" data-abl="no" data-status="done" data-m5x1='fits' data-m5x2='fits' data-mbp='no' data-mini='no' data-omarchy='after-RAM-upgrade' data-nas='no' data-neo='unknown' data-q="qwen/qwen4-35b-a3b qwen4-35b-a3b">
+<td><a href="models/qwen4-35b-a3b.html">Qwen4-35B-A3B</a> <span class="tag">lab</span><div class="small mut">Qwen/Qwen4-35B-A3B</div><div class="fit-line">M5×1 Fits · M5×2 Fits · MBP No · mini No · omarchy After 128 GB RAM · NAS No · Neo Unknown</div></td>
+<td data-label="Modality">text+vision LLM</td>
+<td class="col-opt" data-label="Format">UD-Q4_K_XL GGUF (2 shards; the second holds the n-gram table) + BF16 mmproj</td>
+<td class="col-opt" data-label="Params">56.38B total / 3.4B active</td>
+<td class="num" data-label="Size (GiB)">34.59 GiB</td>
+<td data-label="Est. memory">~40.3 GB</td>
+<td data-label="License">apache-2.0</td>
+<td class="col-opt" data-label="Abliterated">no</td>
+<td class="col-opt" data-label="Status"><span class="b done">done</span></td>
+<td data-label="M5 ×1"><span class="b fits">Fits</span></td>
+<td data-label="M5 ×2"><span class="b fits">Fits</span></td></tr><tr data-mod="text+vision LLM" data-lic="mit" data-abl="no" data-status="done" data-m5x1='fits' data-m5x2='fits' data-mbp='no' data-mini='no' data-omarchy='after-RAM-upgrade' data-nas='no' data-neo='unknown' data-q="ornith-ai/ornith-1.5-35b-a3b ornith 1.5 35b-a3b">
+<td><a href="models/ornith-35b.html">Ornith 1.5 35B-A3B</a> <span class="tag">lab</span><div class="small mut">ornith-ai/Ornith-1.5-35B-A3B</div><div class="fit-line">M5×1 Fits · M5×2 Fits · MBP No · mini No · omarchy After 128 GB RAM · NAS No · Neo Unknown</div></td>
+<td data-label="Modality">text+vision LLM</td>
+<td class="col-opt" data-label="Format">Q8_0 GGUF + BF16 mmproj</td>
+<td class="col-opt" data-label="Params">35.51B total / 3.01B active</td>
+<td class="num" data-label="Size (GiB)">36.05 GiB</td>
+<td data-label="Est. memory">~41.8 GB</td>
+<td data-label="License">mit</td>
+<td class="col-opt" data-label="Abliterated">no</td>
+<td class="col-opt" data-label="Status"><span class="b done">done</span></td>
+<td data-label="M5 ×1"><span class="b fits">Fits</span></td>
+<td data-label="M5 ×2"><span class="b fits">Fits</span></td></tr><tr data-mod="text LLM" data-lic="mit" data-abl="no" data-status="done" data-m5x1='fits' data-m5x2='fits' data-mbp='no' data-mini='no' data-omarchy='after-RAM-upgrade' data-nas='no' data-neo='unknown' data-q="ornith-ai/ornith-1.5-35b-a3b ornith 1.5 35b-a3b (mtp)">
+<td><a href="models/ornith-35b-mtp.html">Ornith 1.5 35B-A3B (MTP)</a> <span class="tag">lab</span><div class="small mut">ornith-ai/Ornith-1.5-35B-A3B</div><div class="fit-line">M5×1 Fits · M5×2 Fits · MBP No · mini No · omarchy After 128 GB RAM · NAS No · Neo Unknown</div></td>
+<td data-label="Modality">text LLM</td>
+<td class="col-opt" data-label="Format">Q8_0 GGUF, own MTP draft head (n=2), no mmproj</td>
+<td class="col-opt" data-label="Params">35.51B total / 3.01B active</td>
+<td class="num" data-label="Size (GiB)">35.21 GiB</td>
+<td data-label="Est. memory">~41.0 GB</td>
+<td data-label="License">mit</td>
+<td class="col-opt" data-label="Abliterated">no</td>
+<td class="col-opt" data-label="Status"><span class="b done">done</span></td>
+<td data-label="M5 ×1"><span class="b fits">Fits</span></td>
+<td data-label="M5 ×2"><span class="b fits">Fits</span></td></tr><tr data-mod="text LLM" data-lic="apache-2.0" data-abl="no" data-status="done" data-m5x1='fits' data-m5x2='fits' data-mbp='offload' data-mini='no' data-omarchy='after-RAM-upgrade' data-nas='no' data-neo='unknown' data-q="recursivesi/flint-v1.1-int4 flint v1.1 40b-a2.5b">
+<td><a href="models/halogen-flint.html">Flint v1.1 40B-A2.5B</a> <span class="tag">lab</span><div class="small mut">RecursiveSI/flint-v1.1-int4</div><div class="fit-line">M5×1 Fits · M5×2 Fits · MBP Tight / offload · mini No · omarchy After 128 GB RAM · NAS No · Neo Unknown</div></td>
+<td data-label="Modality">text LLM</td>
+<td class="col-opt" data-label="Format">int4 (Flint v1.1, Halogen preview image)</td>
+<td class="col-opt" data-label="Params">40.0B total / 2.5B active</td>
+<td class="num" data-label="Size (GiB)">23.34 GiB</td>
+<td data-label="Est. memory">~28.5 GB</td>
+<td data-label="License">apache-2.0</td>
 <td class="col-opt" data-label="Abliterated">no</td>
 <td class="col-opt" data-label="Status"><span class="b done">done</span></td>
 <td data-label="M5 ×1"><span class="b fits">Fits</span></td>

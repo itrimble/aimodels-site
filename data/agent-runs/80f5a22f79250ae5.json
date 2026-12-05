@@ -1,0 +1,13 @@
+{
+ "id": "80f5a22f79250ae5",
+ "benchmark": "sand-machine",
+ "title": "Sand Machine: Build a Working Factory",
+ "host": "strix1",
+ "selected_model": "gemma4-heretic",
+ "returned_model": "gemma4-heretic",
+ "prompt_sha256": "06e9984a125306f9cadd9503af98ea3086e6b26d3fa20e99c76c231e315a8e85",
+ "routed": true,
+ "kind": "routing-smoke",
+ "note": "Routing smoke test. The prompt reached this model. This is not a quality score, and the reply is not stored.",
+ "saved_at": "2026-11-25T21:23:54Z"
+}

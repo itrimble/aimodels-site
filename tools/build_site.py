@@ -101,6 +101,8 @@ def bench_table(rows, link_models=True, depth=0):
     return f'<div class="wrap" tabindex="0" role="region" aria-label="Measured benchmarks, scrollable"><table class="bench-table"><caption class="sr-only">Measured benchmark results with hardware and source</caption><thead><tr><th scope="col">Model</th><th scope="col">Engine</th><th scope="col">Context</th><th scope="col">Prefill (tok/s)</th><th scope="col">Decode (tok/s)</th><th scope="col">TTFT</th><th scope="col">Source</th></tr></thead><tbody>{body}</tbody></table></div>'
 
 def tag(m):
+    if m.get('kind') == 'lab':
+        return ' <span class="tag">lab</span>'
     return ' <span class="tag">extra</span>' if m.get('kind') == 'extra' else ''
 def fit_summary(m):
     return " · ".join(f"{SHORT[i]} {VLABEL.get(m['fit'][i]['verdict'], m['fit'][i]['verdict'])}" for i in IDS)
@@ -128,7 +130,10 @@ def odrows(items):
 # ---------- overview
 cnt = {s: sum(1 for m in MODELS if m['status']==s) for s in ["done","in-progress","queued","needs-Ian"]}
 tot_gib = sum(m['size_gib'] for m in MODELS if m['status']!='needs-Ian')
+n_lab = sum(1 for m in MODELS if m.get('kind') == 'lab')
+n_archive = len(MODELS) - n_lab
 last_checked = fmt_date(C.get('generated',''))
+archive_checked = fmt_date(C.get('archive_inventory_generated') or C.get('generated',''))
 mac_scan = fmt_date(OD.get('generated',''))
 def can_run(m):
     return any(m['fit'][i]['verdict'] in ('fits','offload','after-RAM-upgrade') for i in ('m5x1','m5x2','mbp'))
@@ -159,9 +164,9 @@ pipeline = f"Pipeline: {cnt['done']} done · {cnt['in-progress']} downloading ·
 body = f"""<h1>Every model we keep, and where it runs.</h1>
 <p class="lead">Remnant Security's local AI archive: {len(MODELS)} model builds across text, code, vision, speech, music, image, video and embeddings, about {tot_gib/1024:.1f} TiB on disk. For each one: what it is, its license, how much memory it needs, and whether it runs on our machines, including the Bosgame M5 boxes, one or two of them.</p>
 <div class="cards stats">
-<div class="card"><div class="k">Archive builds</div><div class="v">{len(MODELS)}</div><div class="small mut">{tot_gib/1024:.1f} TiB on the NAS</div></div>
+<div class="card"><div class="k">Model builds</div><div class="v">{len(MODELS)}</div><div class="small mut">{n_archive} archive · {n_lab} lab-only · {tot_gib/1024:.1f} TiB accounted</div></div>
 <div class="card"><div class="k">Mac on-device</div><div class="v">{len(ODI)}</div><div class="small mut">{OD.get('total_unique_bytes',0)/1e9:.0f} GB backed up</div></div>
-<div class="card"><div class="k">Last checked</div><div class="v">{last_checked}</div><div class="small mut">Mac scan {mac_scan}</div></div>
+<div class="card"><div class="k">Last checked</div><div class="v">{last_checked}</div><div class="small mut">Archive {archive_checked} · Mac scan {mac_scan}</div></div>
 </div>
 <p class="pipeline">{pipeline}</p>
 <p class="pipeline"><span class="b measured">measured</span> <a href="benchmarks.html#measured">Our M5{', ' + OURS_WHEN if OURS_WHEN else ''}: {OURS_DECODE} tok/s Flash-Next decode on ROCm ({OURS_VK_DECODE} on Vulkan), {OURS_PREFILL} prefill</a> · <a href="benchmarks.html">Bosgame M5 pair: 58.2 tok/s decode, 1,284 tok/s prefill (StrixFold)</a> · <a href="benchmarks.html#measured">44.0 tok/s Flash-Next on 8060S</a> · <a href="benchmarks.html#measured">18.3 tok/s GLM Maya-S</a>.</p>
@@ -243,7 +248,10 @@ _bits = []
 if n_prog: _bits.append(f"{n_prog} still downloading")
 if n_queue: _bits.append(f"{n_queue} queued")
 if n_gated: _bits.append(f"{n_gated} gated repo{'s' if n_gated!=1 else ''} waiting on a Hugging Face sign-in")
-catalog_lead = ("Including " + ", and ".join(_bits) + ". ") if _bits else "Every listed build is on the NAS. "
+catalog_lead = ("Including " + ", and ".join(_bits) + ". ") if _bits else (
+    "Every listed build is either on the NAS or on the lab boxes. " if n_lab else "Every listed build is on the NAS. ")
+if n_lab:
+    catalog_lead += f"{n_lab} lab builds live on the Strix boxes, not the NAS archive. "
 body=f"""<h1>Full catalog</h1><p class="lead">All {len(MODELS)} builds. {catalog_lead}Filter by modality, license, abliteration, or which machine it fits.</p>
 <h2>Archive builds</h2>
 <div class="filters" role="search" aria-label="Filter the archive builds">
@@ -347,7 +355,7 @@ body=f"""<h1>Fleet and fit matrix</h1><p class="lead">Which model runs on which 
 <p class="small mut">Diffusion, TTS and embedding models don't split across two boxes, so the M5 ×2 column for them means "on either box". Maya, Mirai and Strata builds use forked engines without llama.cpp RPC, so they get "No" on M5 ×2 unless they already fit one box.</p>"""
 def holds():
     rows=""
-    rows+=f"<tr><td><b>Ugreen DXP2800 NAS</b></td><td>The {len(MODELS)}-build archive plus a backup of the Mac models</td><td class='small'>See the <a href='catalog.html'>catalog</a>. Storage only; it doesn't run these.</td></tr>"
+    rows+=f"<tr><td><b>Ugreen DXP2800 NAS</b></td><td>The {n_archive}-build archive plus a backup of the Mac models</td><td class='small'>See the <a href='catalog.html'>catalog</a>. Storage only; it doesn't run these.</td></tr>"
     for mac in OD.get('scanned',[]):
         its=[i for i in ODI if mac in i['macs']]
         if not its: continue
@@ -355,7 +363,7 @@ def holds():
         rows+=f"<tr><td><b>{E(mac)}</b></td><td>{len(its)} models, {sum(i['size_bytes'] for i in its)/1e9:.0f} GB</td><td class='small'>{names}. <a href='catalog.html#on-device'>Details</a></td></tr>"
     for r in OD.get('not_scanned',[]):
         rows+=f"<tr><td><b>{E(r['machine'])}</b></td><td>not scanned</td><td class='small mut'>{E(r['why'])}.</td></tr>"
-    rows+="<tr><td><b>Bosgame M5 (x1 / x2)</b></td><td>planned</td><td class='small mut'>Would load from the NAS archive.</td></tr>"
+    rows+=f"<tr><td><b>Bosgame M5 (x1 / x2)</b></td><td>owned, live</td><td class='small mut'>{E(C.get('lab_fleet_note') or 'Two live boxes; see the catalog.')}</td></tr>"
     return f"<div class='wrap'><table><caption class='sr-only'>Machines and what they hold</caption><thead><tr><th scope='col'>Machine</th><th scope='col'>Holds</th><th scope='col'>What</th></tr></thead><tbody>{rows}</tbody></table></div>"
 page("fleet.html","Fleet & fit",body.replace("{holds_html}", holds()))
 

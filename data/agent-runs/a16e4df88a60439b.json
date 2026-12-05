@@ -1,0 +1,13 @@
+{
+ "id": "a16e4df88a60439b",
+ "benchmark": "clockwork-rescue",
+ "title": "Clockwork Rescue: The Floor Keeps Moving",
+ "host": "strix2",
+ "selected_model": "qwen27b-q4k",
+ "returned_model": "qwen27b-q4k",
+ "prompt_sha256": "ef456607ee5027c38836c4f4d78de09e74c66e6dbb92b1e9dd4ded325cfbf12f",
+ "routed": true,
+ "kind": "routing-smoke",
+ "note": "Routing smoke test. The prompt reached this model. This is not a quality score, and the reply is not stored.",
+ "saved_at": "2026-11-25T21:24:23Z"
+}

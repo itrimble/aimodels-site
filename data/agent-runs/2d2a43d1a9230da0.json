@@ -1,0 +1,13 @@
+{
+ "id": "2d2a43d1a9230da0",
+ "benchmark": "dungeon-daily",
+ "title": "Daily Dungeon: Same Seed, Different Escape",
+ "host": "strix1",
+ "selected_model": "inkling2-mini",
+ "returned_model": "inkling2-mini",
+ "prompt_sha256": "317c3ff293a5273e17cf1bcf5a1b5852016959e226480fc7298d9fd64458978e",
+ "routed": true,
+ "kind": "routing-smoke",
+ "note": "Routing smoke test. The prompt reached this model. This is not a quality score, and the reply is not stored.",
+ "saved_at": "2026-11-25T21:33:55Z"
+}

@@ -1,0 +1,13 @@
+{
+ "id": "46fec3d88d2eedae",
+ "benchmark": "noir-dead-air",
+ "title": "Noir Mystery: Who Cut the Broadcast?",
+ "host": "strix2",
+ "selected_model": "qwen27b-q4k",
+ "returned_model": "qwen27b-q4k",
+ "prompt_sha256": "439b9b2feca30b7d7ab0439ceff597b2e0a38091313da44a9d2a43ed5a146da2",
+ "routed": true,
+ "kind": "routing-smoke",
+ "note": "Routing smoke test. The prompt reached this model. This is not a quality score, and the reply is not stored.",
+ "saved_at": "2026-11-25T21:25:16Z"
+}

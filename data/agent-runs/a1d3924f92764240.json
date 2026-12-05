@@ -1,0 +1,13 @@
+{
+ "id": "a1d3924f92764240",
+ "benchmark": "cpp-pinball",
+ "title": "C++ Pinball: Last Ball",
+ "host": "strix1",
+ "selected_model": "qwen27b-bf16",
+ "returned_model": "qwen27b-bf16",
+ "prompt_sha256": "ce63456652df6bd25a778bd16f592b541befbd34198f28218ba35aa267d6ff6d",
+ "routed": true,
+ "kind": "routing-smoke",
+ "note": "Routing smoke test. The prompt reached this model. This is not a quality score, and the reply is not stored.",
+ "saved_at": "2026-11-25T21:38:11Z"
+}

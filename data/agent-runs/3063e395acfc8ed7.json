@@ -1,0 +1,13 @@
+{
+ "id": "3063e395acfc8ed7",
+ "benchmark": "cpp-synth",
+ "title": "C++ Synth: Make the Beat Survive",
+ "host": "strix2",
+ "selected_model": "gemma4-heretic-q6k",
+ "returned_model": "gemma4-heretic-q6k",
+ "prompt_sha256": "daedf8c4e217c8d980ae4cac6a0d444dae21283f68091b50d3a4a774894e47eb",
+ "routed": true,
+ "kind": "routing-smoke",
+ "note": "Routing smoke test. The prompt reached this model. This is not a quality score, and the reply is not stored.",
+ "saved_at": "2026-11-25T21:28:28Z"
+}

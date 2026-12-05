@@ -1,0 +1,13 @@
+{
+ "id": "d2417cfde52d79e6",
+ "benchmark": "two-box-finale",
+ "title": "Two Workers vs. One: Deliver the Episode",
+ "host": "strix2",
+ "selected_model": "qwen27b-q4k",
+ "returned_model": "qwen27b-q4k",
+ "prompt_sha256": "8d494e075335a7b0b58db5c1f5e669df5bcae169877739b8aca57f9c142bbc5b",
+ "routed": true,
+ "kind": "routing-smoke",
+ "note": "Routing smoke test. The prompt reached this model. This is not a quality score, and the reply is not stored.",
+ "saved_at": "2026-11-25T21:26:42Z"
+}

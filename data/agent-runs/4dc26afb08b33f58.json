@@ -1,0 +1,13 @@
+{
+ "id": "4dc26afb08b33f58",
+ "benchmark": "gameplay-qa",
+ "title": "Catch the Bug With a Replay",
+ "host": "strix2",
+ "selected_model": "flash-next-strata",
+ "returned_model": "flash-next-strata",
+ "prompt_sha256": "0adba05fd459b819be7ed9a710dc691ca2015fb24f00ce47b57104edf27321be",
+ "routed": true,
+ "kind": "routing-smoke",
+ "note": "Routing smoke test. The prompt reached this model. This is not a quality score, and the reply is not stored.",
+ "saved_at": "2026-11-25T22:37:34Z"
+}
