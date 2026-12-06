@@ -21,3 +21,9 @@ Agent routing receipts land on the Benchmarks page. A smoke receipt from the loc
 
 A saved row proves routing. It is not a quality score. The catalog of task titles and prompt hashes is `data/agent-benchmarks.json`. Prompt files stay in the suite. Pushing `main` publishes the site; do that only after the receipt is one you want public.
 
+
+## Changes
+
+Open a pull request. The `site` workflow rebuilds `tools/build_site.py`, fails if generated pages differ from the
+commit, and checks local links and placeholders. Merge after the check is green; a merge to `main` publishes through
+GitHub Pages.

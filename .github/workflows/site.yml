@@ -1,0 +1,30 @@
+name: site
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site:
+    name: site
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rebuild the static site
+        run: python3 tools/build_site.py
+      - name: Generated pages are committed
+        run: git diff --exit-code
+      - name: Check local links and placeholders
+        run: python3 scripts/check_site.py
